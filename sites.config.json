@@ -1,0 +1,26 @@
+{
+  "_comment": "Origins of the three sites. 'npm run urls:production' rewrites every local origin in the sites to its production origin (and 'npm run urls:local' back), then rebuilds. Set production to your real hosts before deploying.",
+  "sites": [
+    {
+      "folder": "webpilot",
+      "network": "webpilot_ai",
+      "port": 8080,
+      "local": "http://127.0.0.1:8080",
+      "production": "https://webpilot-ai.pages.dev"
+    },
+    {
+      "folder": "ashroy",
+      "network": "ashroy_shelters",
+      "port": 8081,
+      "local": "http://localhost:8081",
+      "production": "https://ashroy-shelters.pages.dev"
+    },
+    {
+      "folder": "shastho",
+      "network": "shastho_camps",
+      "port": 8083,
+      "local": "http://[::1]:8083",
+      "production": "https://shastho-camps.pages.dev"
+    }
+  ]
+}

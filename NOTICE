@@ -1,0 +1,13 @@
+WebPilot AI
+Copyright 2026 The WebPilot AI authors. Licensed under the Apache License, Version 2.0.
+
+This project includes unmodified third-party components, also under the Apache License 2.0:
+
+- sites/*/runtime/ — the nsdeploy browser runtime (https://github.com/cognizant-ai-lab/nsdeploy),
+  as patched and distributed in the agentify-website skill of
+  https://github.com/cognizant-ai-labs/agentic-web. See sites/*/runtime/LICENSE.txt and README.md.
+- vendor/agentify-website/ — the agentify-website skill (build, serve and partner-check scripts,
+  runtime and templates) from https://github.com/cognizant-ai-labs/agentic-web.
+- tests/e2e/lib/ — the Chrome linking-check helpers from the same repository (tests/linking/chrome).
+- sites/*/tests/{scripted_model,stub_element,stub_dialog}.mjs — test helpers from the same skill.
+- sites/ashroy/bridge/hold-window.js and sites/*/site.js are adapted from the skill's templates.

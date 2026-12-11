@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ashroy_shelters",
+      "front_man": "ashroy_assistant",
+      "aliases": [
+        "ashroy_shelters",
+        "ashroy_assistant"
+      ],
+      "url": "ashroy_shelters"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

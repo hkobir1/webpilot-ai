@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashroy Shelters: flood shelters in Nodipur</title>
+  <meta name="description" content="Flood shelters in the fictional Nodipur upazila with places left and facilities. An open agentic website: its agent network is at agent-manifest.json.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-banner"><div class="wrap"><strong>Fictional demo.</strong> Nodipur and these shelters are not real. In a real emergency in Bangladesh call <strong>999</strong>. For flood and cyclone warnings call <strong>1090</strong>.</div></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="">Ashroy Shelters</a>
+      <nav><a href="#find">Find a shelter</a><a href="#hold">Hold places</a><a href="#assistant">Ask the assistant</a></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <h1>A dry, safe place for your family when the river rises.</h1>
+      <p>Live places left at every flood shelter in Nodipur upazila, with ramps, women's rooms and livestock areas. Hold places before you set off.</p>
+      <div class="chips"><span>7 shelters</span><span>5 unions</span><span>Holds kept 6 hours</span><span>Callable by other agentic sites</span></div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section class="block" id="find" aria-labelledby="find-heading">
+      <h2 id="find-heading">Find a shelter</h2>
+      <p class="lead">Tell us how many people and what you need. Shelters that fit come first.</p>
+      <form id="search-form" class="panel">
+        <div class="row">
+          <div><label for="union">Your union</label><select id="union" name="union"><option value="">Any union</option></select></div>
+          <div><label for="people">People</label><input id="people" name="people" type="number" min="1" max="200" value="1"></div>
+        </div>
+        <fieldset><legend style="margin-top:12px">We need</legend><div class="checks" id="needs-boxes"></div></fieldset>
+        <button type="submit">Show shelters</button>
+      </form>
+      <p id="search-summary" class="muted" role="status"></p>
+      <div id="shelter-list" class="grid"></div>
+    </section>
+
+    <section class="block two" id="hold" aria-labelledby="hold-heading">
+      <div>
+        <h2 id="hold-heading">Hold places</h2>
+        <p class="lead">The shelter keeps your places for 6 hours. Your name and number stay on this site: the assistant never sees them.</p>
+        <form id="hold-form" class="panel" novalidate>
+          <p id="draft-note" class="notice" hidden></p>
+          <label for="shelterId">Shelter</label>
+          <select id="shelterId" name="shelterId" required></select>
+          <div class="row">
+            <div><label for="adults">Adults (18–59)</label><input id="adults" name="adults" type="number" min="0" max="30" value="1"></div>
+            <div><label for="children">Children</label><input id="children" name="children" type="number" min="0" max="30" value="0"></div>
+            <div><label for="elderly">Elderly (60+)</label><input id="elderly" name="elderly" type="number" min="0" max="30" value="0"></div>
+          </div>
+          <label for="name">Name of the household head</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" required>
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="01X XXXX XXXX" required>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button type="submit">Hold places</button>
+        </form>
+        <div id="hold-receipt" class="receipt" role="status" hidden></div>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>What to bring</h3>
+          <ul id="what-to-bring" class="plain"></ul>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Your holds in this browser</h3>
+          <ul id="my-holds" class="plain"></ul>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>River levels</h3>
+          <p class="muted">For river levels and your household's flood plan, use <a data-fact href="http://127.0.0.1:8080/">WebPilot AI</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Ashroy Shelters</h2>
+      <p>Ask which shelters fit your household and I will fill in the hold form. I can also ask WebPilot AI how high the river is, after you agree on a card.</p>
+      <p class="assistant-note">Your messages and this page's shelter data go to the AI provider you choose in the settings below. Your name and number never do: you type them in the form.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Ashroy Shelters is a fictional open agentic website built for the Open Agentic Web Challenge, part of the WebPilot AI project. Agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="ashroy_shelters.network.json">ashroy_shelters.network.json</a>. Code under the Apache-2.0 licence.</div>
+  </footer>
+</body>
+</html>

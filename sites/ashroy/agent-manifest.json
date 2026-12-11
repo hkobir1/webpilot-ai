@@ -1,0 +1,84 @@
+{
+  "brand": "Ashroy Shelters Assistant",
+  "networks": [
+    {
+      "name": "ashroy_shelters",
+      "front_man": "ashroy_assistant",
+      "hocon": "./ashroy_shelters.network.json",
+      "description": "Ask which flood shelters have places for your household, with the facilities you need, and I will fill in a hold for you.",
+      "tags": [
+        "agentified-website",
+        "flood-response",
+        "bangladesh",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "Which shelters in Charghat still have places for 6 people, with a ramp for a wheelchair?",
+        "We have two cows. Is there a shelter with a livestock area in Majhirchar?",
+        "Fill in a hold at Baliadanga College Hall for 2 adults, 3 children and 1 elderly person.",
+        "Is the river above danger level in Sonatola right now?",
+        "Can you send a boat to pick us up?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (WebPilot AI, for river levels), after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ashroy_shelters",
+    "front_man": "ashroy_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a3413"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ashroy_shelters",
+        "front_man": "ashroy_assistant",
+        "aliases": [
+          "ashroy_shelters",
+          "ashroy_assistant"
+        ],
+        "url": "ashroy_shelters"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shelter_state",
+      "find_shelters",
+      "prefill_hold_form",
+      "hold_places"
+    ]
+  }
+}

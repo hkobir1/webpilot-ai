@@ -1,0 +1,87 @@
+{
+  "brand": "WebPilot AI",
+  "networks": [
+    {
+      "name": "webpilot_ai",
+      "front_man": "webpilot",
+      "hocon": "./webpilot_ai.network.json",
+      "description": "Tell me your union and household: I check the river, build your flood plan, and ask the town's shelter and health-camp sites for you.",
+      "tags": [
+        "agentified-website",
+        "flood-response",
+        "bangladesh",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "I live in Charghat with my wife, 3 children and my old mother. What should we do today?",
+        "Which unions are above danger level right now?",
+        "Find a shelter with a ramp for 5 people in Sonatola and a camp with ORS tomorrow.",
+        "What should we pack in our flood go-bag?",
+        "Mark our family of 4 in Purbapara as safe at home on the board.",
+        "Can you send a rescue boat to my house?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Ashroy Shelters and Shastho Camps), after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "webpilot_ai",
+    "front_man": "webpilot",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b4f6c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "webpilot_ai",
+        "front_man": "webpilot",
+        "aliases": [
+          "webpilot_ai",
+          "webpilot"
+        ],
+        "url": "webpilot_ai"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pilot_state",
+      "save_household",
+      "set_checklist_item",
+      "post_safety_status",
+      "get_safety_guide"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebPilot AI: one chat for a town's flood help, across its agentic websites</title>
+  <meta name="description" content="WebPilot AI checks the river, builds a household flood plan and asks the town's shelter and health-camp websites for you, each after a consent card. An open agentic website built for the Open Agentic Web Challenge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-banner"><div class="wrap"><strong>Fictional demo.</strong> Nodipur, its river gauges, shelters and camps are not real. In a real emergency in Bangladesh call <strong>999</strong>. For flood and cyclone warnings call <strong>1090</strong>.</div></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="">WebPilot AI</a>
+      <nav><a href="#assistant">Ask WebPilot</a><a href="#river">River watch</a><a href="#plan-section">Flood plan</a><a href="#board-section">Safety board</a><a href="#how">How it works</a></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <h1>When the river rises, one chat pilots you across the town's websites.</h1>
+      <p>WebPilot AI reads the river, builds your household's flood plan, and asks the shelter and health-camp websites for you. Their agents run in your browser, on your AI key, and only after you agree on a card.</p>
+      <div class="chips"><span>3 sites, 3 origins, 4 agents</span><span>Consent before every cross-site call</span><span>Personal details never pass through AI</span><span>Open Agentic Web MVP Profile 0.3</span></div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading" style="margin-top:0">
+      <h2 id="assistant-heading">Ask WebPilot AI</h2>
+      <p>Tell me your union and who lives with you. I check the river, save your plan, and can ask Ashroy Shelters for a shelter that fits and Shastho Camps for the care you need.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Before I contact another site you see a card with my exact request. You confirm anything that cannot be undone.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="block" id="river" aria-labelledby="river-heading" style="margin-top:40px">
+      <h2 id="river-heading">River watch</h2>
+      <p class="lead">The Kalindi river at each union's gauge. "Danger" means the water is above the danger level.</p>
+      <table>
+        <thead><tr><th>Union</th><th>Gauge</th><th>Level</th><th>Danger level</th><th>Trend</th><th>Status</th></tr></thead>
+        <tbody id="river-rows"></tbody>
+      </table>
+      <p id="river-time" class="muted"></p>
+    </section>
+
+    <section class="block two" id="plan-section" aria-labelledby="plan-heading">
+      <div>
+        <h2 id="plan-heading">Your household's flood plan</h2>
+        <p class="lead">Saved only in this browser.</p>
+        <form id="household-form" class="panel" novalidate>
+          <label for="h-union">Union</label>
+          <select id="h-union" name="union" required><option value="">Choose your union</option></select>
+          <div class="row">
+            <div><label for="h-adults">Adults (18–59)</label><input id="h-adults" name="adults" type="number" min="0" max="30" value="2"></div>
+            <div><label for="h-children">Children</label><input id="h-children" name="children" type="number" min="0" max="30" value="0"></div>
+            <div><label for="h-elderly">Elderly (60+)</label><input id="h-elderly" name="elderly" type="number" min="0" max="30" value="0"></div>
+          </div>
+          <fieldset style="margin-top:10px"><legend>Someone in the household…</legend>
+            <label class="check"><input type="checkbox" name="pregnant"> is pregnant</label>
+            <label class="check"><input type="checkbox" name="disability"> needs step-free access</label>
+            <label class="check"><input type="checkbox" name="livestock"> keeps livestock</label>
+            <label class="check"><input type="checkbox" name="dailyMedicines"> takes daily medicine</label>
+          </fieldset>
+          <p id="household-error" class="error" role="alert" hidden></p>
+          <button type="submit">Save and build my plan</button>
+        </form>
+      </div>
+      <div>
+        <h2>Plan and checklist</h2>
+        <p class="lead">Tick steps as you do them.</p>
+        <div id="plan" class="panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block two" id="board-section" aria-labelledby="board-heading">
+      <div>
+        <h2 id="board-heading">Public safety board</h2>
+        <p class="lead">Let neighbours and relatives know you are safe. No names: just your union and status.</p>
+        <ul id="board" class="panel plain" style="list-style:none;padding:16px 18px"></ul>
+      </div>
+      <div>
+        <h2>Post your status</h2>
+        <form id="status-form" class="panel" novalidate>
+          <div class="row">
+            <div><label for="st-union">Union</label><select id="st-union" name="union"><option value="">Choose</option></select></div>
+            <div><label for="st-people">People</label><input id="st-people" name="people" type="number" min="1" max="30" value="1"></div>
+          </div>
+          <label for="st-status">Status</label><select id="st-status" name="status"></select>
+          <label for="st-message">Short public message (optional)</label>
+          <input id="st-message" name="message" maxlength="120" placeholder="No names or phone numbers">
+          <p id="status-error" class="error" role="alert" hidden></p>
+          <button type="submit">Post on the board</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Flood safety guide</h2>
+      <p class="lead">General safety guidance, not medical advice.</p>
+      <div id="guide" class="grid"></div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works: a small open agentic web</h2>
+      <p class="lead">Three independent websites on three origins. Each publishes its own agent network and decides what it shares. None of them has a server or an AI bill: every agent runs in the visitor's browser on the visitor's own key.</p>
+      <div class="partners">
+        <a class="card" data-fact="WebPilot AI network" href="agent-manifest.json"><h3>WebPilot AI (this site)</h3><p class="muted">Front agent <code>webpilot</code> and a <code>safety_guide</code> specialist. Reads the river, saves the plan, posts to the board. Shares the river and the guide with any site.</p></a>
+        <a class="card" data-fact="Ashroy Shelters" href="http://localhost:8081/"><h3>Ashroy Shelters ↗</h3><p class="muted">Shelters with places left and facilities. Shares its search with any site, and a <strong>place hold</strong> with WebPilot AI that opens in Ashroy's own window, where you type your name and number.</p></a>
+        <a class="card" data-fact="Shastho Camps" href="http://[::1]:8083/"><h3>Shastho Camps ↗</h3><p class="muted">Free health camps by union, service and day. Shares its camp search with any site. Queue tokens are booked on its own page, after a confirmation.</p></a>
+      </div>
+      <ol class="panel" style="margin-top:16px;padding-left:36px">
+        <li>You ask WebPilot AI for a shelter. It reads <code>ashroy_shelters</code> from Ashroy's public <code>agent-manifest.json</code>.</li>
+        <li>A <strong>consent card</strong> shows Ashroy's name, host and the exact request. Nothing is sent before you allow it.</li>
+        <li>Ashroy's agent network runs <strong>in your browser</strong>, on your model and key, with only the tools Ashroy's bridge shares, running on Ashroy's own origin.</li>
+        <li>To hold places, Ashroy opens <strong>its own window</strong>. You type your details there; WebPilot AI gets back only the hold code.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">WebPilot AI is an open agentic website built for the Open Agentic Web Challenge. Agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="webpilot_ai.network.json">webpilot_ai.network.json</a>. Code under the Apache-2.0 licence. Browser runtime: nsdeploy (Apache-2.0), via the challenge's agentify-website skill.</div>
+  </footer>
+</body>
+</html>

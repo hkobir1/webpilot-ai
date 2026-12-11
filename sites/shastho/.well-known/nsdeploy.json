@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shastho_camps",
+      "front_man": "shastho_assistant",
+      "aliases": [
+        "shastho_camps",
+        "shastho_assistant"
+      ],
+      "url": "shastho_camps"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "brand": "Shastho Camps Assistant",
+  "networks": [
+    {
+      "name": "shastho_camps",
+      "front_man": "shastho_assistant",
+      "hocon": "./shastho_camps.network.json",
+      "description": "Ask which free health camps near you offer the care you need, and on which days, and I will book a queue token.",
+      "tags": [
+        "agentified-website",
+        "flood-response",
+        "bangladesh",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "Which camps give oral rehydration salts in Charghat tomorrow?",
+        "Where can a pregnant woman get a check-up in Sonatola this week?",
+        "Book a token at the Majhirchar boat clinic for tomorrow for 2 patients with diarrhoea.",
+        "Someone was bitten by a snake. What should we do and where is help?",
+        "Can a doctor visit our house?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shastho_camps",
+    "front_man": "shastho_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5f3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shastho_camps",
+        "front_man": "shastho_assistant",
+        "aliases": [
+          "shastho_camps",
+          "shastho_assistant"
+        ],
+        "url": "shastho_camps"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_camp_state",
+      "find_camps",
+      "book_token"
+    ]
+  }
+}

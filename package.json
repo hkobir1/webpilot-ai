@@ -1,0 +1,20 @@
+{
+  "name": "webpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebPilot AI: a small open agentic web of three linked flood-help websites (Open Agentic Web Challenge entry).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "check": "node scripts/build-all.mjs --check",
+    "test": "node --test \"sites/*/tests/*.test.mjs\"",
+    "serve": "node scripts/serve-all.mjs",
+    "urls:local": "node scripts/set-urls.mjs local && node scripts/build-all.mjs",
+    "urls:production": "node scripts/set-urls.mjs production && node scripts/build-all.mjs",
+    "e2e": "node tests/e2e/run-e2e.mjs"
+  }
+}

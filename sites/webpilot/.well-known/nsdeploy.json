@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "webpilot_ai",
+      "front_man": "webpilot",
+      "aliases": [
+        "webpilot_ai",
+        "webpilot"
+      ],
+      "url": "webpilot_ai"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

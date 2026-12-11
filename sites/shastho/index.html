@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shastho Camps: free flood-season health camps in Nodipur</title>
+  <meta name="description" content="Free health camps in the fictional Nodipur upazila by union, service and day, with queue tokens. An open agentic website: its agent network is at agent-manifest.json.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-banner"><div class="wrap"><strong>Fictional demo.</strong> Nodipur and these camps are not real, and nothing here is medical advice. In an emergency in Bangladesh call <strong>999</strong>.</div></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="">Shastho Camps</a>
+      <nav><a href="#find">Find a camp</a><a href="#token">Book a token</a><a href="#assistant">Ask the assistant</a></nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Free health care, close to where the water is.</h1>
+      <p>Floods bring diarrhoea, skin infections, wounds and snakebites. Find the nearest free camp that treats what you need, on the day you need it, and skip the queue with a token.</p>
+      <div class="chips"><span>6 camps</span><span>8 services</span><span>Tokens up to 7 days ahead</span><span>Callable by other agentic sites</span></div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section class="block" id="find" aria-labelledby="find-heading">
+      <h2 id="find-heading">Find a camp</h2>
+      <p class="lead">Camps in your union come first.</p>
+      <form id="search-form" class="panel">
+        <div class="row">
+          <div><label for="s-union">Union</label><select id="s-union" name="union"><option value="">Any union</option></select></div>
+          <div><label for="s-service">Care needed</label><select id="s-service" name="service"><option value="">Any care</option></select></div>
+          <div><label for="s-date">Day</label><select id="s-date" name="date"><option value="">Next 7 days</option></select></div>
+        </div>
+        <button type="submit">Show camps</button>
+      </form>
+      <div id="camp-list" class="grid" style="margin-top:16px"></div>
+    </section>
+
+    <section class="block two" id="token" aria-labelledby="token-heading">
+      <div>
+        <h2 id="token-heading">Book a queue token</h2>
+        <p class="lead">A token keeps your place in the queue for one day. No name or phone number needed.</p>
+        <form id="token-form" class="panel" novalidate>
+          <label for="campId">Camp</label><select id="campId" name="campId" required></select>
+          <div class="row">
+            <div><label for="date">Day</label><select id="date" name="date" required></select></div>
+            <div><label for="patients">Patients</label><input id="patients" name="patients" type="number" min="1" max="4" value="1"></div>
+          </div>
+          <label for="service">Care needed</label><select id="service" name="service" required></select>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button type="submit">Book the token</button>
+        </form>
+        <div id="token-receipt" class="receipt" role="status" hidden></div>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>Your tokens in this browser</h3>
+          <ul id="my-tokens" class="plain"></ul>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Danger signs: go to the Upazila Health Complex now</h3>
+          <ul class="plain">
+            <li>A snakebite, even if it does not hurt</li>
+            <li>Diarrhoea with no urine for 6 hours, sunken eyes or a very sleepy child</li>
+            <li>Heavy bleeding, or a pregnant woman with pain, bleeding or fits</li>
+            <li>Trouble breathing, or a person who will not wake up</li>
+          </ul>
+          <p class="muted">Call 999 for an ambulance. For a flood plan and shelters, use <a data-fact href="http://127.0.0.1:8080/">WebPilot AI</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Shastho Camps</h2>
+      <p>Ask which camp near you offers the care you need, on which day, and I will book a token after you confirm.</p>
+      <p class="assistant-note">Your messages and this page's camp data go to the AI provider you choose in the settings below. You confirm a token before it is booked.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Shastho Camps is a fictional open agentic website built for the Open Agentic Web Challenge, part of the WebPilot AI project. Agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="shastho_camps.network.json">shastho_camps.network.json</a>. Code under the Apache-2.0 licence.</div>
+  </footer>
+</body>
+</html>
